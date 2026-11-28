@@ -4,8 +4,14 @@ import './App.css'
 const supabaseUrl = 'https://fdoyusvjcyqnonqtvtyr.supabase.co/rest/v1/sensor_data'
 const supabaseKey = 'sb_publishable_yju1345ooBoXvrfXzsYglA_CiXvMr9S'
 
+type SensorData = {
+  id: number
+  created_at: string
+  lux: number
+}
+
 function App() {
-  const [data, setData] = useState([])
+  const [data, setData] = useState<SensorData[]>([])
 
   async function getData() {
     const response = await fetch(
